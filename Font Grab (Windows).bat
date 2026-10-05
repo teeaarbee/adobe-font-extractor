@@ -25,7 +25,7 @@ rem ----------------------------------------------------------------------
 :run
 echo  Python found. Starting Font Grab...
 echo.
-%PY% fontgrab.py
+%PY% fontgrab.py %*
 echo.
 echo  Font Grab has closed.
 goto end

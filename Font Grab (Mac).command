@@ -33,7 +33,7 @@ if ! python3 -c "import sys; sys.exit(0 if sys.version_info[:2] >= (3, 8) else 1
     exit 1
 fi
 
-python3 fontgrab.py
+python3 fontgrab.py "$@"
 echo
 read -n 1 -s -r -p " Font Grab has closed. Press any key to close this window."
 echo
