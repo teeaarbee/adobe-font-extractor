@@ -27,7 +27,8 @@ you double-click one file, the app opens, and you search for a font.
 7. [Troubleshooting](#7-troubleshooting)
 8. [Command line (advanced)](#8-command-line-advanced)
 9. [How it works](#9-how-it-works)
-10. [Licence note](#10-licence-note)
+10. [For developers](#10-for-developers)
+11. [Licence note](#11-licence-note)
 
 ---
 
@@ -288,7 +289,7 @@ python3 fontgrab.py get zuume edge bold italic -o ~/Desktop/fonts
 
 | Command | What it does |
 |---------|--------------|
-| *(nothing)* or `gui` | Open the app in your browser |
+| *(nothing)* or `gui` | Open the app in your browser. Add `--no-browser` to start the local server without opening a tab |
 | `cli` | Text-only version of the app, inside the terminal |
 | `list [words]` | Show matching fonts. No words = show all |
 | `get words` | Copy matching fonts into `<output>/<Family>/` |
@@ -329,7 +330,33 @@ system file.
 
 ---
 
-## 10. Licence note
+## 10. For developers
+
+The whole tool is one standard-library Python file, so there is nothing to
+install. Clone the repo and run `python3 fontgrab.py` (or `py fontgrab.py` on
+Windows).
+
+```
+adobe-font-extractor/
+├── fontgrab.py                 # scanner, name-table parser, CLI and the local web app
+├── Font Grab (Windows).bat     # double-click launcher; finds or installs Python
+├── Font Grab (Mac).command     # double-click launcher for macOS
+├── tests/smoke_test.py         # end-to-end test against real system fonts
+├── docs/screenshot.png         # image used in this README
+└── .github/workflows/test.yml  # CI on Windows and macOS
+```
+
+**Tests.** `python tests/smoke_test.py` runs an end-to-end check on the current
+OS. It uses the real system fonts plus a simulated Adobe Fonts sync folder, so
+it does not need Creative Cloud. GitHub Actions runs it on every push and pull
+request on Windows (Python 3.8 and 3.13) and macOS (Python 3.9 and 3.13).
+
+Linux is not supported: `fontgrab.py` exits with a message if it cannot find
+the Windows or macOS font folders.
+
+---
+
+## 11. Licence note
 
 Copying a font file does not change its licence. Adobe Fonts are licensed for
 use through an active Creative Cloud subscription, and Adobe's terms restrict
